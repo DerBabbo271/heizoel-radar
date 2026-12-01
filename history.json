@@ -62,5 +62,9 @@
   {
     "date": "2026-11-30",
     "price_per_100_liters_eur": 161.95
+  },
+  {
+    "date": "2026-12-01",
+    "price_per_100_liters_eur": 156.01
   }
 ]
