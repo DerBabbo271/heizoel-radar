@@ -5,11 +5,11 @@
   "product": "Heizöl Standard Schwefelarm",
   "currency": "EUR",
   "status": "ok",
-  "price_per_100_liters_eur": 157.02,
-  "total_price_eur": 3140.4,
-  "change_day_eur": -2.62,
+  "price_per_100_liters_eur": 156.31,
+  "total_price_eur": 3126.2,
+  "change_day_eur": -0.71,
   "source_url": "https://www.heizoel24.de//heizoel/angebotsliste?zipCode=90552&amount=2000&stations=1&product=1&options=24,6,5,11,9&cn=0&ap=0",
-  "checked_at": "2026-12-05T07:24:51.934075+00:00",
+  "checked_at": "2026-12-06T07:23:58.434759+00:00",
   "price_basis": "HeizOel24 displayed consumer offer, EUR per 100 L; verify checkout for any special delivery conditions",
   "note": "Indicative offer; confirm final price and delivery conditions before ordering."
 }
