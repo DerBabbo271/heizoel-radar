@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "15 6 * * *"
+    - cron: "37 12 * * *"
 permissions:
   contents: write
 concurrency:
@@ -18,7 +19,21 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch and validate quote
-        run: python fetch_prices.py
+        run: |
+          if [ "${{ github.event.schedule }}" = "37 12 * * *" ] && python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          data = json.loads(Path("prices.json").read_text())
+          today = datetime.now(timezone.utc).date().isoformat()
+          if data.get("status") != "ok" or not data.get("checked_at", "").startswith(today + "T"):
+              raise SystemExit(1)
+          PY
+          then
+            echo "Today's quote is already available."
+            exit 0
+          fi
+          python fetch_prices.py || { sleep 20; python fetch_prices.py; }
       - name: Commit verified price and history
         run: |
           git config user.name "github-actions[bot]"
